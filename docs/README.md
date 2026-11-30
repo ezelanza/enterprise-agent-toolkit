@@ -4,7 +4,7 @@
 > **Installing this release.** [Toolkit Manager](https://github.com/intel/enterprise-ai-solutions) installs and operates Intel® Agent Toolkit. Run the commands in these docs from an `enterprise-ai-solutions` checkout:
 >
 > ```bash
-> git clone -b release-1.2 https://github.com/intel/enterprise-ai-solutions.git && cd enterprise-ai-solutions
+> git clone -b release-2.0 https://github.com/intel/enterprise-ai-solutions.git && cd enterprise-ai-solutions
 > ./es_auto_installer.sh configure
 > ./es_auto_installer.sh init agent-toolkit       # creates env/local/
 > ./es_auto_installer.sh install agent-toolkit
@@ -17,7 +17,7 @@
 > |---|---|---|
 > | `deploy_agent_sandbox`, `deploy_redis`, `deploy_pgvector` | `agent_sandbox_enabled`, `redis_stack_enabled`, `pgvector_enabled` (on) | `config.agent-toolkit.yaml` |
 > | `deploy_openshell`, `deploy_kuberay` | `openshell_enabled`, `kuberay_enabled` (off) | `config.agent-toolkit.yaml` |
-> | `deploy_genai_gateway`, `deploy_guardrails` | `auth_provider: "litellm"` (set by `init agent-toolkit`); `guardrails_enabled` | `global_config.yaml`; `config.agent-toolkit.yaml` |
+> | `deploy_genai_gateway`, `deploy_guardrails` | `auth_type: "litellm_vkey"` (set by `init agent-toolkit`); `guardrails_enabled` | `config.agent-toolkit.yaml` |
 > | `deploy_vllm_sr` | `vllm_sr_enabled` | `config.inference.yaml` |
 > | `deploy_kata_containers` | `kata_containers_enabled`, `kata_runtime` | `global_config.yaml` |
 > | `deploy_llm_models`, `models=` | `llm_services_autodeploy_models`; `./model-manager deploy <name>` | `config.agent-toolkit.yaml` |

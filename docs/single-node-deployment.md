@@ -16,7 +16,7 @@ This guide provides step-by-step instructions on how to deploy the Intel® Agent
 ## Step 1 — Base Stack
 
 ```bash
-git clone -b release-1.2 https://github.com/intel/enterprise-ai-solutions.git
+git clone -b release-2.0 https://github.com/intel/enterprise-ai-solutions.git
 cd enterprise-ai-solutions
 ./es_auto_installer.sh configure
 ./es_auto_installer.sh init agent-toolkit          # creates env/local/ (env name defaults to "local")
@@ -37,7 +37,6 @@ base_domain_name: "example.com"
 # existing_kubernetes: /path/to/kubeconfig
 
 # Enable/disable stack components
-auth_provider: "litellm"      # set by init agent-toolkit
 observability_enabled: true
 
 # Proxy settings (optional, depending on network)
@@ -50,6 +49,9 @@ no_proxy: ""
 # env/local/config.agent-toolkit.yaml
 # Model(s) to deploy — select the model(s) from the model list (ex: qwen2-5-coder-14b), separated by commas
 llm_services_autodeploy_models: ["qwen2-5-coder-14b"]
+
+# API access: LiteLLM virtual keys (set by init agent-toolkit); "jwt" for Keycloak JWT
+auth_type: "litellm_vkey"
 
 # Enable/disable stack components
 # deploy_agenticai_plugin (Flowise agentic AI plugin): not available in this release
