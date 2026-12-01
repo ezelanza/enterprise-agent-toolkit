@@ -141,6 +141,8 @@ SDK documentation: [agentic-sandbox-client](https://github.com/kubernetes-sigs/a
 
 **In the cluster (agent pods):**
 
+With Istio on, run the agent in a namespace labelled `istio.io/dataplane-mode=ambient`: the router is in the mesh with strict mTLS and refuses plain-text callers.
+
 ```python
 from pathlib import Path
 from k8s_agent_sandbox import SandboxClient
