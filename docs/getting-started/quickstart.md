@@ -72,7 +72,7 @@ This builds Kubernetes (unless you set `existing_kubernetes`), then model servin
 
 ## 5. Confirm it works
 
-Same check ([Agent Toolkit](https://github.com/intel/toolkit-manager/blob/main/docs/getting-started/agent-toolkit.md)): `--resolve` plus the installer CA. Browsers still need `/etc/hosts` (or DNS) after you have the gateway IP; see [Prerequisites](prerequisites.md#2-dns-and-tls).
+The smoke test uses `--resolve` plus the installer CA. Browsers still need `/etc/hosts` (or DNS) after you have the gateway IP; see [Prerequisites](prerequisites.md#2-dns-and-tls).
 
 ```bash
 export KUBECONFIG=$(pwd)/env/local/kubeconfig.yaml
