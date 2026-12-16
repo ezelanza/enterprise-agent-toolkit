@@ -67,7 +67,7 @@ python3 -c "import yaml; yaml.safe_load(open('components.yaml'))"
 
 ### Testing on a cluster
 
-If you changed anything in `roles/` or `charts/`, please try it on a scratch cluster with [Installer (Toolkit Manager)](https://github.com/intel/toolkit-manager). Point Installer (Toolkit Manager) at your branch, then from the Installer (Toolkit Manager) directory run:
+If you changed anything in `roles/` or `charts/`, please try it on a scratch cluster with Installer (Toolkit Manager). Point Installer (Toolkit Manager) at your branch, then from the Installer (Toolkit Manager) directory run:
 
 ```bash
 ./toolkit_manager.sh install agent-toolkit -- --check   # shows the install order without changing anything

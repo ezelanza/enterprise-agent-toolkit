@@ -6,7 +6,7 @@ This walkthrough installs the Agent Toolkit on **one host**: a single machine, p
 
 Complete **[Prerequisites](prerequisites.md)** first (SSH and host prep). No certificate is needed: the installer generates one. `/etc/hosts` can wait until after install for browsers; the smoke test uses `--resolve`. If you have more than one host, use [multi-node deployment](../deployment/multi-node.md) instead.
 
-Run every command from the [Installer (Toolkit Manager)](https://github.com/intel/toolkit-manager) directory, the one that contains `toolkit_manager.sh`.
+Run every command from the Installer (Toolkit Manager) directory, the one that contains `toolkit_manager.sh`.
 
 ## 1. Clone Installer (Toolkit Manager) and seed config
 

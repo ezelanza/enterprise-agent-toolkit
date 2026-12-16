@@ -25,7 +25,7 @@ Orchestration frameworks such as LangGraph, CrewAI, Microsoft Agent Framework, a
 
 ## Which repository to start from
 
-Clone [Installer (Toolkit Manager)](https://github.com/intel/toolkit-manager) and run the commands from that directory. `./toolkit_manager.sh` lives there: `init agent-toolkit` clones this repo under `ext/` and writes live config under `env/local/`. Edit those files. The YAML in this Git repository is the defaults `init` copies from.
+Clone Installer (Toolkit Manager) and run the commands from that directory. `./toolkit_manager.sh` lives there: `init agent-toolkit` clones this repo under `ext/` and writes live config under `env/local/`. Edit those files. The YAML in this Git repository is the defaults `init` copies from.
 
 For the first run, use [Prerequisites](../getting-started/prerequisites.md) and the [single-node quickstart](../getting-started/quickstart.md). For more than one host, use [multi-node deployment](../deployment/multi-node.md).
 

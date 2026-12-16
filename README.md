@@ -65,7 +65,7 @@ Complete **[Prerequisites](docs/getting-started/prerequisites.md)** once before 
 
 ### 1. Clone Installer (Toolkit Manager) and seed the config
 
-Clone [Installer (Toolkit Manager)](https://github.com/intel/toolkit-manager), install its tools, then create an `env/local/` directory with the defaults for this toolkit. Run every later command from that directory.
+Clone Installer (Toolkit Manager), install its tools, then create an `env/local/` directory with the defaults for this toolkit. Run every later command from that directory.
 
 <!-- golden-path: timeout 1800 -->
 ```bash
