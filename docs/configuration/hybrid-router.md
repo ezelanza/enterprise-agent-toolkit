@@ -3,7 +3,7 @@
 [← Docs index](../README.md)
 
 > [!WARNING]
-> **Needs a team check.** The hybrid router (`hybrid_router_enabled`) was backlog in the first Stack Manager release. Confirm it actually deploys with your `stack-manager` before you follow the rest of this page. LiteLLM Auto Router in the [quickstart](../getting-started/quickstart.md#optional-route-simple-vs-complex-prompts) does not depend on this flag.
+> **Needs a team check.** The hybrid router (`hybrid_router_enabled`) was backlog in the first release. Confirm it deploys before you follow the rest of this page. LiteLLM Auto Router in the [quickstart](../getting-started/quickstart.md#optional-route-simple-vs-complex-prompts) does not depend on this flag.
 
 The hybrid router exposes a virtual model, `hybrid-router`, on the LiteLLM gateway. For each request it classifies how complex the prompt is, then sends it to a smaller or larger deployed model for that tier. Within a tier, it learns over time which candidate model has the best latency and throughput. Clients keep calling one model name.
 

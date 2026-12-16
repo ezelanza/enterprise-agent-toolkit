@@ -10,7 +10,7 @@ Short answers to the questions that come up most often. Installation steps stay 
 - [How is this different from LangGraph or CrewAI?](#vs-frameworks)
 - [Do I need a GPU?](#gpu)
 - [Can I use OpenAI, Anthropic, or Gemini?](#cloud-models)
-- [Where do I run the installer?](#where-installer)
+- [Where do I run Installer (Toolkit Manager)?](#where-installer)
 - [Which YAML files do I edit?](#which-yaml)
 - [Do I need a Hugging Face token?](#hf-token)
 - [How do I know it is up?](#is-it-up)
@@ -23,7 +23,7 @@ Short answers to the questions that come up most often. Installation steps stay 
 
 ## What is the Agent Toolkit?
 
-Intel® Agent Toolkit is the infrastructure for production agents. [Stack Manager](../overview/meet.md#which-repository-to-start-from) installs, updates, and tears it down. A model endpoint is not enough for production agents: they also need Redis for short-term memory, PostgreSQL with pgvector for long-term memory, a code sandbox, MCP tool templates, and optionally Ray. Applications still call an OpenAI-compatible HTTPS API; only the base URL and key change.
+Intel® Agent Toolkit is the infrastructure for production agents. A model endpoint is not enough: they also need Redis for short-term memory, PostgreSQL with pgvector for long-term memory, a code sandbox, MCP tool templates, and optionally Ray. Applications still call an OpenAI-compatible HTTPS API; only the base URL and key change.
 
 See [Meet the Agent Toolkit](../overview/meet.md) for what install brings up and a request-flow diagram.
 
@@ -43,13 +43,13 @@ No. This release runs models on Intel® CPUs. You can add a cloud or GPU endpoin
 
 ## Can I use OpenAI, Anthropic, or Gemini?
 
-Yes. LiteLLM can proxy those providers next to the local vLLM models. Your application still uses one base URL. How to add a provider is in LiteLLM's own docs; local models are the default this installer deploys.
+Yes. LiteLLM can proxy those providers next to the local vLLM models. Your application still uses one base URL. How to add a provider is in LiteLLM's own docs; local models are the default Installer (Toolkit Manager) deploys.
 
 <a id="where-installer"></a>
 
-## Where do I run the installer?
+## Where do I run Installer (Toolkit Manager)?
 
-From the Stack Manager directory. That repository contains `./stack-manager`. `init agent-toolkit` clones this repository under `ext/`. Stack Manager installs, updates, and tears the toolkit down. See [Meet the Agent Toolkit](../overview/meet.md). Other software the same manager can install is listed under [Deploy](../README.md#deploy).
+From the Installer (Toolkit Manager) directory, the one that contains `./stack-manager`. Clone it in the [single-node quickstart](../getting-started/quickstart.md). `init agent-toolkit` clones this repository under `ext/`. The commands in these guides run from that directory. See [Which repository to start from](../overview/meet.md#which-repository-to-start-from).
 
 <a id="which-yaml"></a>
 
@@ -125,4 +125,4 @@ Apache License 2.0 for this repository. Models have their own licenses on Huggin
 - [Single-node quickstart](../getting-started/quickstart.md): first install
 - [Configuration](../configuration/configuration.md): YAML under `env/local/`
 - [Glossary](../reference/glossary.md): terms used in the answers above
-- [Troubleshooting](troubleshooting.md): installer and API failures
+- [Troubleshooting](troubleshooting.md): Installer (Toolkit Manager) and API failures

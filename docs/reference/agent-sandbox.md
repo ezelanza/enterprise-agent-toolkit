@@ -63,7 +63,7 @@ Cluster-wide settings that also apply (`auth_provider`, `base_domain_name`, `gat
 ./stack-manager install agent-toolkit  # installs the sandbox with the layer
 ```
 
-The installer:
+Installer (Toolkit Manager):
 
 1. Skips the sandbox if the `agent-sandbox-controller` Deployment already exists.
 2. Creates the namespace and applies the upstream core manifest (CRDs and controller) and extensions manifest (template, claim, and warm-pool CRDs).
@@ -242,7 +242,7 @@ Add one `SandboxTemplate` per runtime (Node.js, R, Java, and so on).
 
 ## 6. Add a warm pool
 
-A warm pool keeps idle sandbox pods ready, so `create_sandbox` returns without waiting for scheduling or an image pull. The controller hands out a warm pod and refills the pool in the background. The installer creates `python-pool`; to size it, use `agent_sandbox_python_warm_pool_size` before install. For another template, apply a pool in the same namespace as the template:
+A warm pool keeps idle sandbox pods ready, so `create_sandbox` returns without waiting for scheduling or an image pull. The controller hands out a warm pod and refills the pool in the background. Installer (Toolkit Manager) creates `python-pool`; to size it, use `agent_sandbox_python_warm_pool_size` before install. For another template, apply a pool in the same namespace as the template:
 
 ```yaml
 apiVersion: extensions.agents.x-k8s.io/v1beta1

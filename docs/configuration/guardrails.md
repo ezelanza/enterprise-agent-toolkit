@@ -4,7 +4,7 @@
 
 Guardrails screen each chat request with a small safety model **before** the main language model sees it. Unsafe prompts are blocked; safe prompts continue unchanged. Use them when the gateway is exposed to users whose prompts you do not control.
 
-Guardrails are not a separate installer target. They turn on with `auth_provider: litellm` in `env/local/global_config.yaml` ([Configuration](configuration.md)), because LiteLLM hosts and runs the screening logic. Two pieces work together:
+Guardrails are not a separate Installer (Toolkit Manager) target. They turn on with `auth_provider: litellm` in `env/local/global_config.yaml` ([Configuration](configuration.md)), because LiteLLM hosts and runs the screening logic. Two pieces work together:
 
 | Piece | What it is |
 |---|---|
@@ -205,7 +205,7 @@ This checks compilation, not verdicts. The endpoint calls `apply_guardrail()` wi
 
 1. If the model reports verdicts in Qwen3Guard's `Safety:` / `Categories:` format, map the new model id to the existing `qwen3guard_gen` template.
 2. Otherwise, copy the existing template, change the prompt and parsing, and map the model id to the new template. Follow the sandbox rules in the template's docstring: no `import`, no `class`, no leading-underscore names, no f-strings. Use the injected primitives: `allow`, `block`, `trim`, `lower`, `contains`, `json_parse`, `json_stringify`, `regex_find_all`, `http_post`.
-3. Add a row to the [guard model table](#guard-model), set the guard model in `models.yaml`, and re-run the installer. The endpoint and model id are substituted automatically.
+3. Add a row to the [guard model table](#guard-model), set the guard model in `models.yaml`, and re-run Installer (Toolkit Manager). The endpoint and model id are substituted automatically.
 
 The install compiles the rendered code in LiteLLM's sandbox and fails **before** registering if it is rejected, so a sandbox mistake cannot take the guardrail down.
 

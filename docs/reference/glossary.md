@@ -10,11 +10,11 @@ A program that calls a language model, then takes actions (run code, call a tool
 
 ## Agent toolkit
 
-This repository: Redis, pgvector, the sandbox, MCP, and optional KubeRay, plus the Kubernetes and model-serving pieces a full install brings up with them. [Stack Manager](../overview/meet.md#which-repository-to-start-from) clones it into `ext/` and installs, updates, and tears it down. Start at [Meet the Agent Toolkit](../overview/meet.md).
+This repository: Redis, pgvector, the sandbox, MCP, and optional KubeRay, plus the Kubernetes and model-serving pieces a full install brings up with them. Start at [Meet the Agent Toolkit](../overview/meet.md).
 
 ## Autodeploy
 
-A flag on a model entry in `env/local/models.yaml`. `autodeploy: true` means the installer will serve that model. `false` (the default) leaves it in the catalog but does not start a pod. Catalog table: [Choose a model](../getting-started/quickstart.md#3-choose-a-model). Fields: [Configuration](../configuration/configuration.md#modelsyaml).
+A flag on a model entry in `env/local/models.yaml`. `autodeploy: true` means Installer (Toolkit Manager) will serve that model. `false` (the default) leaves it in the catalog but does not start a pod. Catalog table: [Choose a model](../getting-started/quickstart.md#3-choose-a-model). Fields: [Configuration](../configuration/configuration.md#modelsyaml).
 
 ## Base domain (`base_domain_name`)
 
@@ -79,10 +79,6 @@ One capability (gateway, memory, sandbox, …) with a default implementation you
 ## RAG (Retrieval-Augmented Generation)
 
 Look up relevant text from a store (here: pgvector), then put it in the prompt so the model answers from your data. This toolkit provides pgvector. The full product is separate: [Intel® Chatbot Toolkit](https://swcatalog.intel.com/developer/docs/enterprise-rag).
-
-## Stack Manager
-
-Stack Manager installs, updates, and tears down Intel® Agent Toolkit. Clone [that repository](https://github.com/intel/enterprise-ai-solutions) and run commands from its root. `init agent-toolkit` clones this repository under `ext/`. See [Which repository to start from](../overview/meet.md#which-repository-to-start-from).
 
 ## Sandbox
 

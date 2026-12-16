@@ -4,9 +4,9 @@
 
 This walkthrough installs the Agent Toolkit on **one host**: a single machine, physical or virtual, running on Intel® hardware. That host is the only Kubernetes node. When it finishes, you have a cluster, a model behind LiteLLM, and an OpenAI-compatible API you can call with `curl` or any OpenAI SDK.
 
-Complete **[Prerequisites](prerequisites.md)** first so SSH and `/etc/hosts` (or DNS) are already in place. No certificate is needed: the installer generates one. If you have more than one host, stop here and use [multi-node deployment](../deployment/multi-node.md) instead: the YAML is the same, but the inventory is not.
+Complete **[Prerequisites](prerequisites.md)** first so SSH and `/etc/hosts` (or DNS) are already in place. No certificate is needed: Installer (Toolkit Manager) generates one. If you have more than one host, stop here and use [multi-node deployment](../deployment/multi-node.md) instead: the YAML is the same, but the inventory is not.
 
-Run every command from the [Stack Manager](https://github.com/intel/enterprise-ai-solutions) directory, the one that contains `stack-manager`.
+Run every command below from the Installer (Toolkit Manager) directory, the one that contains `stack-manager`.
 
 ## 1. Prepare the host and seed config
 
@@ -39,7 +39,7 @@ Leave these two at their defaults:
 
 | Field | Default | What it means |
 |---|---|---|
-| `gateway_tls_mode` | `selfsigned` | The installer creates a root CA and a certificate for `base_domain_name` and `*.base_domain_name`. To use your own certificate, see [Production TLS](prerequisites.md#production). |
+| `gateway_tls_mode` | `selfsigned` | Installer (Toolkit Manager) creates a root CA and a certificate for `base_domain_name` and `*.base_domain_name`. To use your own certificate, see [Production TLS](prerequisites.md#production). |
 | `storage_backend` | `local-path` | Disk on this node. Use `nfs` or `ceph` on multi-node. |
 
 Already have a cluster? Set `existing_kubernetes: /path/to/kubeconfig` to skip building Kubernetes.
@@ -134,7 +134,7 @@ Use the `id` from `/v1/models` as `"model"` if it is not exactly the Hugging Fac
 
 The master key lives in secret `litellm-master-key` (namespace `litellm`). Inside the LiteLLM pod it is `PROXY_MASTER_KEY`. The in-cluster service is `litellm.litellm.svc.cluster.local:4000`.
 
-`-k` skips TLS verification, because the certificate is signed by the installer's own CA. To verify it instead, replace `-k` with `--cacert env/local/logs/ai-solutions-ca.crt`, the root CA the installer exports. Production should use a CA-issued certificate.
+`-k` skips TLS verification, because the certificate is signed by the CA from Installer (Toolkit Manager). To verify it instead, replace `-k` with `--cacert env/local/logs/ai-solutions-ca.crt`, the root CA Installer (Toolkit Manager) exports. Production should use a CA-issued certificate.
 
 ## What also came up
 

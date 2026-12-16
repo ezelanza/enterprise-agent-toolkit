@@ -3,11 +3,9 @@
 [← Docs index](../README.md)
 
 > [!WARNING]
-> **Not installed by Stack Manager yet.** The team needs to review this page before anyone follows it.
+> **Needs a team review.** Commands, paths, and flags below still describe the **standalone** stack (`deploy-agentic-stack.sh`, `core/inventory/agentic-config.cfg`, `rack_scale_mode=on`). `./stack-manager init agent-toolkit` does not use them.
 >
-> Commands, paths, and flags below still describe the **standalone** stack (`deploy-agentic-stack.sh`, `core/inventory/agentic-config.cfg`, `rack_scale_mode=on`). They will **not** run if you only cloned Stack Manager and used `stack-manager init agent-toolkit`.
->
-> Until this path is wired into `stack-manager`, use [multi-node deployment](multi-node.md) on a normal Ethernet cluster.
+> Until this path is part of `./stack-manager`, use [multi-node deployment](multi-node.md) on a normal Ethernet cluster.
 
 Use this guide when the rack has a **high-speed AI fabric** (100G, 200G, 400G, or 800G), dual-homed NICs (Intel® E810-C or compatible), and NVMe Ceph. A single `rack-profile.yaml` is meant to generate Kubernetes and Ceph config so you do not hand-edit `hosts.yaml` or `ceph-storage.yml`.
 
@@ -472,7 +470,7 @@ grep -A6 "ceph1:" core/inventory/hosts.yaml
 ## Step 4: Configure agentic-config.cfg
 
 > [!WARNING]
-> **Not installed by Stack Manager yet.** `agentic-config.cfg` and `rack_scale_mode=on` belong to the standalone stack. There is no equivalent flag in `env/local/*.yaml` today. Do not mix these steps with `stack-manager` until the team confirms how Stack Manager should map them.
+> **Needs a team review.** `agentic-config.cfg` and `rack_scale_mode=on` belong to the standalone stack. There is no equivalent flag in `env/local/*.yaml` today. Leave these steps separate from `./stack-manager` until the team maps them.
 
 Open `core/inventory/agentic-config.cfg` and set:
 
@@ -807,7 +805,7 @@ The stack is speed-agnostic. Results on 200G/400G/800G fabrics will scale with l
 
 ## Related pages
 
-- [Multi-node deployment](multi-node.md): Ethernet cluster layout that Stack Manager installs
+- [Multi-node deployment](multi-node.md): Ethernet cluster layout Installer (Toolkit Manager) runs
 - [Prerequisites](../getting-started/prerequisites.md)
 - [Configuration](../configuration/configuration.md)
 - [Docs index](../README.md)

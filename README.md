@@ -18,7 +18,7 @@
 
 Teams that want **production AI agents** usually discover that a language-model endpoint is not enough. An agent has to remember a conversation, look up company data, call internal APIs, and sometimes run code it just generated. Doing that on a public cloud API also means prompts and documents leave the premises, and every team rebuilds the same plumbing (memory, sandbox, keys, traces).
 
-Intel® Agent Toolkit is that plumbing, running on Kubernetes on **Intel® hardware** you already operate. [Stack Manager](https://github.com/intel/enterprise-ai-solutions) installs, updates, and tears it down, including the cluster and model serving. Applications keep an **OpenAI-compatible API**. Developers change the base URL and API key; they do not rewrite clients or drop LangGraph, CrewAI, or similar frameworks. Data and weights stay on your hardware. A GPU is not required.
+Intel® Agent Toolkit is that plumbing, running on Kubernetes on **Intel® hardware** you already operate. Applications keep an **OpenAI-compatible API**. Developers change the base URL and API key; they do not rewrite clients or drop LangGraph, CrewAI, or similar frameworks. Data and weights stay on your hardware. A GPU is not required.
 
 <p align="center">
   <img src="docs/assets/overview.png" alt="Intel® Agent Toolkit. Your agent (LangGraph, CrewAI, OpenClaw, Microsoft Agent Framework) calls an API gateway (LiteLLM, auth, rate limits). The stack provides memory (Redis, PostgreSQL, pgvector), inference and routing (vLLM, SGLang, cloud LLMs), tools and MCP servers, a policy-enforced sandbox (Agent Sandbox, OpenShell), and observability (Langfuse, Prometheus, Grafana). Deployment scales from one node to a rack with Ansible, Helm, and autoscaling, on Kubernetes or Docker Compose, using Intel® Xeon® for orchestration and execution, with GPUs and cloud LLMs for inference.">
@@ -54,7 +54,7 @@ Install on a single host and send a first chat request. Run all commands on that
 
 Requirements: Ubuntu 22.04 or 24.04 on Intel® Xeon®, 48 cores, 32 GB RAM, 150 GB free disk, and internet access. See [Prerequisites](docs/getting-started/prerequisites.md).
 
-Configure passwordless SSH (the installer uses SSH even on a single node) and map the example domain to the host:
+Configure passwordless SSH (Installer (Toolkit Manager) uses SSH even on a single node) and map the example domain to the host:
 
 ```bash
 [ -f ~/.ssh/id_rsa ] || ssh-keygen -t rsa -b 4096 -N "" -f ~/.ssh/id_rsa
@@ -67,7 +67,7 @@ grep -q "api.example.com" /etc/hosts || \
 
 Continue only if the output includes `SSH OK`.
 
-### 2. Install Stack Manager and generate the configuration
+### 2. Clone Installer (Toolkit Manager) and generate the configuration
 
 ```bash
 git clone https://github.com/intel/enterprise-ai-solutions.git
@@ -146,7 +146,7 @@ The quickstart above installs on one host. For a different layout, pick it from 
 |---|---|---|
 | **Single node** | First run on one host, or a small pilot | [Single-node quickstart](docs/getting-started/quickstart.md) |
 | **Multi-node** | Several hosts: one control-plane node plus worker nodes for extra model pods | [Multi-node](docs/deployment/multi-node.md) |
-| **Docker Compose** | **Not installed by Stack Manager yet.** Containers on a single Linux host. Needs a team review. | [Docker](docs/deployment/docker.md) |
+| **Docker Compose** | **Needs a team review.** Containers on a single Linux host. | [Docker](docs/deployment/docker.md) |
 
 ---
 
@@ -155,7 +155,7 @@ The quickstart above installs on one host. For a different layout, pick it from 
 The technical documentation lives in [`docs/`](docs/README.md). The index is organized by task (meet, get started, deploy, customize, operate, reference). These are the pages most people open first:
 
 - [Docs index](docs/README.md): jump table into the rest of the docs
-- [Meet the Agent Toolkit](docs/overview/meet.md): what the toolkit is, how Stack Manager installs it, and what each component is for
+- [Meet the Agent Toolkit](docs/overview/meet.md): what the toolkit is, and what each component is for
 - [Prerequisites](docs/getting-started/prerequisites.md): hardware, SSH keys, DNS, and TLS
 - [Single-node quickstart](docs/getting-started/quickstart.md): install, confirm pods, send a chat request
 - [Configuration](docs/configuration/configuration.md): the YAML files under `env/local/`
@@ -163,7 +163,7 @@ The technical documentation lives in [`docs/`](docs/README.md). The index is org
 - [Guardrails](docs/configuration/guardrails.md): content-safety screening before the main model
 - [Backend URLs](docs/reference/backend-connections.md): in-cluster Redis, pgvector, sandbox, and gateway
 - [FAQ](docs/faq-and-troubleshooting/frequently-asked-questions.md): short answers to the questions people ask first
-- [Troubleshooting](docs/faq-and-troubleshooting/troubleshooting.md): Stack Manager, API, and pod failures
+- [Troubleshooting](docs/faq-and-troubleshooting/troubleshooting.md): install, API, and pod failures
 - [Intel® Chatbot Toolkit](https://swcatalog.intel.com/developer/docs/enterprise-rag): related product on the Intel® Software Catalog
 
 > Discover more Intel® AI software on the [Intel® Software Catalog](https://swcatalog.intel.com/).

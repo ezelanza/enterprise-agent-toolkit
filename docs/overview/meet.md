@@ -2,9 +2,9 @@
 
 [← Docs index](../README.md)
 
-Intel® Agent Toolkit is a Kubernetes layer for running production AI agents on Intel® hardware. It provides the services a model endpoint does not: session and long-term memory, isolated code execution, tool integration, and tracing.
+Intel® Agent Toolkit is a ready-to-use toolkit that lets customers deploy faster, scale reliably, and focus on innovation—while Intel delivers all performance and system optimizations underneath.
 
-You select the models to serve. The installer deploys the cluster, an OpenAI-compatible gateway, and this toolkit. Applications call the gateway with the same clients they already use for OpenAI: only the base URL and API key change.
+You select the models to serve. Installer (Toolkit Manager) deploys the cluster, an OpenAI-compatible gateway, and this toolkit. Applications call the gateway with the same clients they already use for OpenAI: only the base URL and API key change.
 
 <p align="center">
   <img src="../assets/overview.png" alt="Intel® Agent Toolkit. Your agent (LangGraph, CrewAI, OpenClaw, Microsoft Agent Framework) calls an API gateway (LiteLLM, auth, rate limits). The stack provides memory (Redis, PostgreSQL, pgvector), inference and routing (vLLM, SGLang, cloud LLMs), tools and MCP servers, a policy-enforced sandbox (Agent Sandbox, OpenShell), and observability (Langfuse, Prometheus, Grafana). Deployment scales from one node to a rack with Ansible, Helm, and autoscaling, on Kubernetes or Docker Compose, using Intel® Xeon® for orchestration and execution, with GPUs and cloud LLMs for inference.">
@@ -25,9 +25,7 @@ Orchestration frameworks such as LangGraph and CrewAI implement steps 1, 2, and 
 
 ## Which repository to start from
 
-Start with [Stack Manager](https://github.com/intel/enterprise-ai-solutions). It installs, updates, and tears down this toolkit. `./stack-manager` is in that repository.
-
-From a terminal:
+Clone Installer (Toolkit Manager) and run the commands from that directory. `init agent-toolkit` clones this repository under `ext/` and writes `env/local/`. Edit the files under `env/local/`. Those are the live config. The YAML in this Git repository is the defaults `init` copies from.
 
 ```bash
 git clone https://github.com/intel/enterprise-ai-solutions.git
@@ -36,12 +34,10 @@ cd enterprise-ai-solutions
 ./stack-manager init agent-toolkit
 ```
 
-`configure` is a one-time setup of tools the installer needs (Python, `kubectl`, Helm, and so on). `init agent-toolkit` then:
+`configure` is a one-time setup of tools Installer (Toolkit Manager) needs (Python, `kubectl`, Helm, and so on). `init agent-toolkit` then:
 
-1. Clones this toolkit repository into `ext/` inside the Stack Manager directory.
+1. Clones this toolkit repository into `ext/`.
 2. Copies default settings into `env/local/` (YAML files for domain, TLS, models, and cluster inventory).
-
-Edit the files under `env/local/`. Those are the live config the installer reads. Do not treat the YAML inside this GitHub repo as the config you change on a running system.
 
 When the YAML looks right, install:
 
@@ -49,7 +45,7 @@ When the YAML looks right, install:
 ./stack-manager install agent-toolkit
 ```
 
-Stack Manager can also install other software (for example Intel® Chatbot Toolkit, with `init erag`). Those guides live on the [Intel® Software Catalog](https://swcatalog.intel.com/developer/docs/enterprise-rag). The [Deploy](../README.md#deploy) section of this docs index links them.
+Run `install` again to resume a failed install. Toolkit components that are already installed (Redis, pgvector, sandbox, KubeRay) are skipped, so a changed setting for one of them does not take effect on a re-run: see [Decommission and redeploy](../deployment/decommission.md).
 
 The rest of this page explains what `install agent-toolkit` puts on the cluster. For the first run, continue with [Prerequisites](../getting-started/prerequisites.md) and the [quickstart](../getting-started/quickstart.md).
 
@@ -63,7 +59,7 @@ A default install brings these parts up in order. Each part is configurable: you
 | **Inference** | Model serving (vLLM or another engine), LiteLLM or the AI gateway, Langfuse | `https://<base_domain_name>/v1/chat/completions` returns a completion |
 | **Agent toolkit** (this repository) | Redis, PostgreSQL with pgvector, agent sandbox, MCP templates, optional KubeRay | Agents can store state, execute code, and call tools |
 
-`./stack-manager init agent-toolkit` followed by `install agent-toolkit` installs all three. The toolkit needs Kubernetes and model serving, so a successful install includes both a model API and the agent backends.
+`install agent-toolkit` installs all three. The toolkit needs Kubernetes and model serving, so a successful install includes both a model API and the agent backends.
 
 ## Architecture deep dive
 
@@ -87,19 +83,6 @@ The install and configuration guides use these names. Each component ships with 
 | **KubeRay** | Disabled | Distributes Python tasks across worker pods. Enable with `kuberay_enabled: true` |
 | **Keycloak realm** | Enabled unless `keycloak_enabled: false` | Creates an `agent-toolkit` realm and `agent-toolkit-client` OIDC client on the platform's Keycloak. Does not deploy Keycloak itself |
 | **Langfuse** | Enabled with LiteLLM | Trace UI for each LLM call: prompt, tokens, latency, and the model that served the request |
-
-## Deployment commands
-
-After [Prerequisites](../getting-started/prerequisites.md):
-
-```bash
-./stack-manager configure
-./stack-manager init agent-toolkit
-# edit env/local/*.yaml: see Configuration
-./stack-manager install agent-toolkit
-```
-
-`init` copies this repository's defaults into `env/local/`. Edit that copy; do not treat the files in git as live configuration. Run `install` again to resume a failed install. Toolkit components that are already installed (Redis, pgvector, sandbox, KubeRay) are skipped, so a changed setting for one of them does not take effect on a re-run: see [Decommission and redeploy](../deployment/decommission.md).
 
 ## Request flow
 

@@ -6,7 +6,7 @@ Use this page when you want to remove the Agent Toolkit from a cluster and insta
 
 ## 1. Tear down
 
-From the Stack Manager directory (see [which repository to start from](../overview/meet.md#which-repository-to-start-from)):
+From the Installer (Toolkit Manager) directory (see [which repository to start from](../overview/meet.md#which-repository-to-start-from)):
 
 ```bash
 ./stack-manager teardown agent-toolkit
@@ -14,7 +14,7 @@ From the Stack Manager directory (see [which repository to start from](../overvi
 
 That removes the Helm releases and namespaces the toolkit install owns (`redis`, `pgvector`, `agent-sandbox-system`, `mcp`, `ray-system`, and related inference pieces such as `litellm` and `langfuse` when they were brought up as dependencies). It also cleans images the install loaded onto the nodes.
 
-To tear down **everything** the installer created, including Kubernetes itself:
+To tear down **everything** Installer (Toolkit Manager) created, including Kubernetes itself:
 
 ```bash
 ./stack-manager teardown --all

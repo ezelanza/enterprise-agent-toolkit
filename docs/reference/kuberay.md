@@ -4,7 +4,7 @@
 
 KubeRay runs [Ray](https://www.ray.io/) inside the cluster: the KubeRay operator plus one Ray cluster with a head pod and autoscaled worker pods. Use it when an agent must distribute Python tasks, run actors, or scale workers on demand. It is off by default and not required for a first chat request.
 
-Stack Manager installs two components when KubeRay is enabled:
+Enabling KubeRay installs two components:
 
 1. **KubeRay operator**: a Kubernetes controller that manages `RayCluster` custom resources. Installed from the upstream `kuberay/kuberay-operator` Helm chart.
 2. **RayCluster**: a head pod (coordinator) and worker pods (task executors), deployed from this repository's `charts/kuberay` chart and reconciled by the operator.
@@ -95,13 +95,13 @@ Set the flag, plus any settings from the table, before the first `install` that 
 kuberay_enabled: true
 ```
 
-From the Stack Manager directory:
+From the Installer (Toolkit Manager) directory:
 
 ```bash
 ./stack-manager install agent-toolkit
 ```
 
-For KubeRay, the installer:
+For KubeRay, Installer (Toolkit Manager):
 
 1. Creates the `ray-system` namespace.
 2. Adds the `kuberay` Helm repository and installs the operator.
@@ -208,7 +208,7 @@ Re-running `install` skips KubeRay once it is installed. To apply the values, [r
    ```
 
 3. If the new Ray version needs a newer operator, set `kuberay_operator_version` as well.
-4. [Remove KubeRay](#6-remove-kuberay), then run `./stack-manager install agent-toolkit`. The installer does not upgrade existing Helm releases in place.
+4. [Remove KubeRay](#6-remove-kuberay), then run `./stack-manager install agent-toolkit`. Installer (Toolkit Manager) does not upgrade existing Helm releases in place.
 5. Update clients to the same version, for example `pip install "ray[default]==2.41.0"` on Python 3.12.
 
 ## 6. Remove KubeRay

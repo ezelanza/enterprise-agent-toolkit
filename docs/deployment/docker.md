@@ -3,9 +3,7 @@
 [← Docs index](../README.md)
 
 > [!WARNING]
-> **Not installed by Stack Manager yet.** The team needs to review this page before anyone follows it.
->
-> Compose is the old in-tree `docker/` bundle: `bash docker/deploy.sh`. `stack-manager` only installs Kubernetes. For a first run with Stack Manager, use the [single-node quickstart](../getting-started/quickstart.md).
+> **Needs a team review.** Compose is the old in-tree `docker/` bundle: `bash docker/deploy.sh`. Installer (Toolkit Manager) (`./stack-manager`) installs Kubernetes. For a first Kubernetes run, use the [single-node quickstart](../getting-started/quickstart.md).
 
 This path runs the agent stack as **containers on a single Linux host**, without Kubernetes. You still get vLLM, LiteLLM, Redis, and Postgres, but they are started by Docker Compose rather than Helm. It is meant for a lab or development server where you do not want to provision a cluster. Production stays on Kubernetes.
 
@@ -167,7 +165,7 @@ bash docker/deploy.sh --down
 ## Related pages
 
 - [Docs index](../README.md)
-- [Single-node quickstart](../getting-started/quickstart.md): one-host Kubernetes install with Stack Manager
+- [Single-node quickstart](../getting-started/quickstart.md): one-host Kubernetes install
 - [Configuration](../configuration/configuration.md): YAML for the Kubernetes install
 - [Troubleshooting](../faq-and-troubleshooting/troubleshooting.md#docker-compose)
 - [Meet the Agent Toolkit](../overview/meet.md)

@@ -56,7 +56,7 @@ The username `default` is required. `redis://:<password>@...` fails with `WRONGP
 
 Do not change the Service to NodePort or LoadBalancer. From outside the cluster, use `kubectl port-forward`.
 
-A NetworkPolicy is on by default. Its `allowedNamespaces` list is empty, which lets every pod in the cluster connect. `config.agent-toolkit.yaml` does not expose that list yet, and re-running `install` skips Redis once the release exists, so restrict it with a Helm upgrade from the Stack Manager directory:
+A NetworkPolicy is on by default. Its `allowedNamespaces` list is empty, which lets every pod in the cluster connect. `config.agent-toolkit.yaml` does not expose that list yet, and re-running `install` skips Redis once the release exists, so restrict it with a Helm upgrade from the Installer (Toolkit Manager) directory:
 
 ```bash
 helm upgrade redis ext/<toolkit-repo>/charts/redis-stack -n redis --reuse-values \

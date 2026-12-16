@@ -2,7 +2,7 @@
 
 [← Docs index](../README.md)
 
-If this host reaches the internet only through an HTTP proxy, put the proxy URL in the generated YAML so the installer can copy it into every workload that needs outbound access: image pulls, Hugging Face weight downloads, and LiteLLM bootstrap. Without these keys, `install` will hang or fail the first time a pod tries to leave the cluster.
+If this host reaches the internet only through an HTTP proxy, put the proxy URL in the generated YAML so Installer (Toolkit Manager) can copy it into every workload that needs outbound access: image pulls, Hugging Face weight downloads, and LiteLLM bootstrap. Without these keys, `install` will hang or fail the first time a pod tries to leave the cluster.
 
 ## 1. Set the three keys
 
@@ -24,7 +24,7 @@ https_proxy: "http://proxy.corporate.com:8080"
 no_proxy: "localhost,127.0.0.1,.mycompany.com,.svc,.cluster.local,10.233.64.0/18,10.233.0.0/18"
 ```
 
-Then run `./stack-manager install agent-toolkit` as usual. The installer reads these keys from `global_config.yaml`; you do not also need to export them in the shell unless a tool you run by hand (for example `helm` or `curl`) needs the same proxy.
+Then run `./stack-manager install agent-toolkit` as usual. Installer (Toolkit Manager) reads these keys from `global_config.yaml`; you do not also need to export them in the shell unless a tool you run by hand (for example `helm` or `curl`) needs the same proxy.
 
 ## apt and Docker
 

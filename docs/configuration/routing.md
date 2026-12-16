@@ -19,7 +19,7 @@ Use **one** mechanism per virtual model name. These are alternative implementati
 ## Semantic routing
 
 > [!WARNING]
-> **Needs a team check.** Semantic routing (`vllm_sr_enabled`) was backlog in the first Stack Manager release. Confirm it actually deploys with your `stack-manager` before you follow the rest of this section. LiteLLM Auto Router in the [quickstart](../getting-started/quickstart.md#optional-route-simple-vs-complex-prompts) does not depend on this flag.
+> **Needs a team check.** Semantic routing (`vllm_sr_enabled`) was backlog in the first release. Confirm it deploys before you follow the rest of this section. LiteLLM Auto Router in the [quickstart](../getting-started/quickstart.md#optional-route-simple-vs-complex-prompts) does not depend on this flag.
 
 Semantic routing sits in front of the models you have already deployed. It classifies each prompt by intent, difficulty, and category, then dispatches the request to a matching model: a smaller chat model for simple queries, a coding model for code, or a larger model for demanding reasoning. Applications continue to call a **single** model name.
 
@@ -46,7 +46,7 @@ Semantic routing is disabled by default. Enabling it does not alter models that 
    ./stack-manager install inference   # or: install agent-toolkit
    ```
 
-The installer is idempotent. Re-run it at any time; components that are already running are skipped.
+Installer (Toolkit Manager) is idempotent. Re-run it at any time; components that are already running are skipped.
 
 ### Invoke the router
 

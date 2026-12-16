@@ -24,7 +24,7 @@ python3 -m venv ~/first-agent && source ~/first-agent/bin/activate
 pip install "langchain>=1.0,<2" "langchain-openai>=1.0,<2"
 ```
 
-Set the connection variables. Run the `kubectl` and `cp` commands from the Stack Manager directory:
+Set the connection variables. Run the `kubectl` and `cp` commands from the Installer (Toolkit Manager) directory:
 
 ```bash
 export AGENT_TOOLKIT_BASE_URL=https://api.example.com/v1        # https://<base_domain_name>/v1
@@ -40,7 +40,7 @@ export SSL_CERT_FILE=~/first-agent/ca.crt
 |---|---|
 | `AGENT_TOOLKIT_BASE_URL` | The OpenAI-compatible endpoint of the gateway. |
 | `LITELLM_MASTER_KEY` | The API key the agent sends to the gateway. |
-| `SSL_CERT_FILE` | Trusts the root CA the installer generated (`gateway_tls_mode: selfsigned`). |
+| `SSL_CERT_FILE` | Trusts the root CA Installer (Toolkit Manager) generated (`gateway_tls_mode: selfsigned`). |
 
 Set `SSL_CERT_FILE` **after** `pip install`. It replaces the default trust store, so `pip` can no longer reach PyPI while it is set. With a CA-issued certificate, omit it.
 

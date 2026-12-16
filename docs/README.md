@@ -4,13 +4,13 @@
   <img src="assets/banner.jpg" alt="Intel® Agent Toolkit">
 </p>
 
-This is the technical documentation for Intel® Agent Toolkit. Every guide below links back here and to its related pages. If you have not used the stack before, start with **Meet** so you know what you are installing and which repository to clone. Then use **Get started** to stand it up on one host. **Deploy** covers other layouts (several nodes, Docker, teardown). After that, customize the YAML, operate the running cluster, and look things up in **Reference**. To help improve the toolkit, see **Contribute**.
+Intel® Agent Toolkit is a ready-to-use toolkit that lets customers deploy faster, scale reliably, and focus on innovation—while Intel delivers all performance and system optimizations underneath.
 
-> **Stack Manager** installs, updates, and tears down Intel® Agent Toolkit. Clone [that repository](https://github.com/intel/enterprise-ai-solutions), run every command from its root, and `init agent-toolkit` clones this repository under `ext/`. [Meet the Agent Toolkit](overview/meet.md) is the walkthrough.
+This is the technical documentation for Intel® Agent Toolkit. Every guide below links back here and to its related pages. If you have not used the stack before, start with **Meet** so you know what you are installing and which repository to clone. Then use **Get started** to stand it up on one host. **Deploy** covers other layouts (several nodes, Docker, teardown). After that, customize the YAML, operate the running cluster, and look things up in **Reference**. To help improve the toolkit, see **Contribute**.
 
 ## Meet
 
-These pages describe what the toolkit is, how Stack Manager installs it, and the words the rest of the docs use.
+These pages describe what the toolkit is, how to install it, and the words the rest of the docs use.
 
 | Guide | What it covers |
 |---|---|
@@ -20,7 +20,7 @@ These pages describe what the toolkit is, how Stack Manager installs it, and the
 
 ## Get started
 
-Confirm the host is ready, run the installer on that single node, send a chat request to the OpenAI-compatible API, then build an agent on it.
+Confirm the host is ready, run Installer (Toolkit Manager) on that single node, send a chat request to the OpenAI-compatible API, then build an agent on it.
 
 | Guide | What it covers |
 |---|---|
@@ -30,36 +30,32 @@ Confirm the host is ready, run the installer on that single node, send a chat re
 
 ## Deploy
 
-The same installer can place the stack on more than one node, or you can run a smaller container-only layout. This section also covers tearing everything down and working through a corporate HTTP proxy.
+Installer (Toolkit Manager) can place the stack on more than one node, or you can run a smaller container-only layout. This section also covers tearing everything down and working through a corporate HTTP proxy.
 
 > [!WARNING]
-> **Not installed by Stack Manager yet.** The team needs to review these two guides before anyone follows them:
+> **Needs a team review.** These two guides are not on the install path yet:
 >
 > - [Rack-scale AI fabric](deployment/rack-scale.md) still describes the standalone stack (`rack_scale_mode`, `agentic-config.cfg`).
-> - [Docker Compose](deployment/docker.md) still uses `docker/deploy.sh`, not `stack-manager`.
+> - [Docker Compose](deployment/docker.md) still uses `docker/deploy.sh`.
 >
-> [Deploy on multiple nodes](deployment/multi-node.md) is the multi-host layout Stack Manager installs today.
+> [Deploy on multiple nodes](deployment/multi-node.md) is the multi-host layout Installer (Toolkit Manager) runs today.
 
 | Guide | What it covers |
 |---|---|
 | [Deploy on multiple nodes](deployment/multi-node.md) | One control plane plus worker nodes, including the inventory YAML Kubespray uses |
-| [Docker Compose](deployment/docker.md) | **Not installed by Stack Manager yet.** Containers on a single Linux host. Needs a team review. |
-| [Rack-scale AI fabric](deployment/rack-scale.md) | **Not installed by Stack Manager yet.** High-speed fabric and NVMe Ceph. Needs a team review. |
+| [Docker Compose](deployment/docker.md) | **Needs a team review.** Containers on a single Linux host. |
+| [Rack-scale AI fabric](deployment/rack-scale.md) | **Needs a team review.** High-speed fabric and NVMe Ceph. |
 | [Decommission and redeploy](deployment/decommission.md) | How to tear the toolkit (or the whole install) down and install again |
 | [Corporate proxy](deployment/proxy.md) | Setting `http_proxy`, `https_proxy`, and `no_proxy` so image pulls and model downloads work |
 
-Stack Manager can also install other software. Those guides use this structure on the Intel® Software Catalog:
-
-| Software | Commands | Documentation |
-|---|---|---|
-| Intel® Chatbot Toolkit | `init erag` / `install erag` | [Software Catalog](https://swcatalog.intel.com/developer/docs/enterprise-rag) |
+Intel® Chatbot Toolkit is a separate product. Its guides are on the [Intel® Software Catalog](https://swcatalog.intel.com/developer/docs/enterprise-rag).
 
 ## Customize
 
 After the first install you can change models, routing, and content-safety screening by editing YAML and re-running `install`. You do not need to hand-edit Helm values for these.
 
 > [!WARNING]
-> **Needs a team check.** [Semantic routing](configuration/routing.md#semantic-routing) (`vllm_sr_enabled`) and the [hybrid router](configuration/hybrid-router.md) (`hybrid_router_enabled`) were backlog in the first Stack Manager release. Confirm they deploy before treating those guides as current. LiteLLM Auto Router in the [quickstart](getting-started/quickstart.md#optional-route-simple-vs-complex-prompts) does not use those flags.
+> **Needs a team check.** [Semantic routing](configuration/routing.md#semantic-routing) (`vllm_sr_enabled`) and the [hybrid router](configuration/hybrid-router.md) (`hybrid_router_enabled`) were backlog in the first release. Confirm they deploy before treating those guides as current. LiteLLM Auto Router in the [quickstart](getting-started/quickstart.md#optional-route-simple-vs-complex-prompts) does not use those flags.
 
 | Guide | What it covers |
 |---|---|
@@ -74,8 +70,8 @@ Once the cluster is up, these pages help you watch it, migrate from the old stan
 
 | Guide | What it covers |
 |---|---|
-| [Troubleshooting](faq-and-troubleshooting/troubleshooting.md) | Installer, API, Redis, and model-pod failures, with the command to run for each |
-| [Migration from the monolith](../MIGRATION-GUIDE.md) | Where features from the old standalone stack live now that Stack Manager installs them |
+| [Troubleshooting](faq-and-troubleshooting/troubleshooting.md) | Installer (Toolkit Manager), API, Redis, and model-pod failures, with the command to run for each |
+| [Migration from the monolith](../MIGRATION-GUIDE.md) | Where features from the old standalone stack live in this install |
 
 ## Reference
 

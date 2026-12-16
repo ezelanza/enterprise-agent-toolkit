@@ -22,15 +22,15 @@ The CPU, RAM, and disk rows are the sizing. Intel® Xeon® is the processor fami
 
 You also need:
 
-- `sudo` on the host that runs the installer
+- `sudo` on the host that runs Installer (Toolkit Manager)
 - Network access to pull container images and Helm charts
 - A [Hugging Face](https://huggingface.co) account **only** if you will serve a gated model (Llama, Gemma). Skip this for Qwen3-4B.
 
 ## 1. SSH keys
 
-Log in as a **non-root** user with `sudo`. Do not run the installer as `root`. Password-only logins cause Ansible to fail later.
+Log in as a **non-root** user with `sudo`. Do not run Installer (Toolkit Manager) as `root`. Password-only logins cause Ansible to fail later.
 
-The installer talks to every cluster node over SSH, including a single-node install (it SSHs to itself).
+Installer (Toolkit Manager) talks to every cluster node over SSH, including a single-node install (it SSHs to itself).
 
 1. Create a key if you do not have one. Leave the passphrase empty when prompted:
 
@@ -45,14 +45,14 @@ The installer talks to every cluster node over SSH, including a single-node inst
    chmod 600 ~/.ssh/authorized_keys
    ```
 
-3. From the host that will run the installer, confirm you can log in without a password:
+3. From the host that will run Installer (Toolkit Manager), confirm you can log in without a password:
 
    ```bash
    chmod 600 ~/.ssh/id_rsa
    ssh -i ~/.ssh/id_rsa <USERNAME>@<IP_ADDRESS>
    ```
 
-   If you use a bastion, the installer host must still reach the nodes through it.
+   If you use a bastion, the host running Installer (Toolkit Manager) must still reach the nodes through it.
 
 4. After `init`, the inventory is `env/local/inventory/hosts.yaml`. For one server, `init` already writes a localhost inventory: leave it. For several servers, replace it with the layout in [multi-node deployment](../deployment/multi-node.md#1-seed-config-then-list-every-node).
 

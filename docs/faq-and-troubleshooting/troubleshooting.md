@@ -2,14 +2,14 @@
 
 [← Docs index](../README.md)
 
-Problems you hit while installing or calling the API. If the error is specific to one component (sandbox, guardrails, Docker Compose), jump to that guide at the bottom of the page. For “where do I run the installer?” and similar, see the [FAQ](frequently-asked-questions.md).
+Problems you hit while installing or calling the API. If the error is specific to one component (sandbox, guardrails, Docker Compose), jump to that guide at the bottom of the page. For where to run Installer (Toolkit Manager), see the [FAQ](frequently-asked-questions.md#where-installer).
 
-## Installer and Kubernetes
+## Installer (Toolkit Manager) and Kubernetes
 
 | What you see | What to try |
 |---|---|
-| `stack-manager: No such file or directory` | You are in this toolkit repo. `cd` to Stack Manager and run the commands from that root. It installs, updates, and tears the toolkit down. [Meet the Agent Toolkit](../overview/meet.md) · [FAQ](frequently-asked-questions.md#where-installer) |
-| SSH connection refused during Kubespray | Check inventory IPs and the key path in `env/local/inventory/hosts.yaml`. Confirm passwordless SSH from the installer host. [Prerequisites](../getting-started/prerequisites.md#1-ssh-keys) |
+| `stack-manager: No such file or directory` | You are in this toolkit repo. Change to the Installer (Toolkit Manager) directory, the one that contains `stack-manager`. [FAQ](frequently-asked-questions.md#where-installer) |
+| SSH connection refused during Kubespray | Check inventory IPs and the key path in `env/local/inventory/hosts.yaml`. Confirm passwordless SSH from the host running Installer (Toolkit Manager). [Prerequisites](../getting-started/prerequisites.md#1-ssh-keys) |
 | Node `NotReady` | On that node, run `systemctl status kubelet` and inspect the kubelet journal. |
 | Pods stuck `Pending` | `kubectl describe pod -n <ns> <pod>` and `kubectl describe node`: usually CPU, RAM, or a taint that blocks scheduling. |
 | vLLM stays `ContainerCreating` / `Init` | Weights are still downloading. 10–15 minutes is normal. Follow progress with `kubectl logs -n <ns> <pod>`. |

@@ -9,9 +9,9 @@ Kubernetes itself is installed by Kubespray. The list of nodes is `env/local/inv
 If you only have one host, follow the [single-node quickstart](../getting-started/quickstart.md) instead.
 
 > [!WARNING]
-> **Not installed by Stack Manager yet.** [Rack-scale deployment](rack-scale.md) (100G/200G/400G fabric and NVMe Ceph) still describes the standalone stack. The team needs to review that page. Do not mix it with this multi-node guide until someone confirms it.
+> **Needs a team review.** [Rack-scale deployment](rack-scale.md) (100G/200G/400G fabric and NVMe Ceph) still describes the standalone stack. Leave it separate from this multi-node guide until someone confirms it.
 
-Complete **[Prerequisites](../getting-started/prerequisites.md)** on every node before you start: SSH from the installer host to all nodes, `/etc/hosts` (or DNS), and TLS.
+Complete **[Prerequisites](../getting-started/prerequisites.md)** on every node before you start: SSH from the host running Installer (Toolkit Manager) to all nodes, `/etc/hosts` (or DNS), and TLS.
 
 ## Topologies
 
@@ -26,7 +26,7 @@ The gateway (NGINX ingress or Envoy) binds to the control-plane node by default.
 
 ## 1. Seed config, then list every node
 
-Run these from the Stack Manager directory, on the host that will drive the install. [Meet the Agent Toolkit](../overview/meet.md) explains that Stack Manager installs, updates, and tears the toolkit down.
+Run these from the Installer (Toolkit Manager) directory, on the host that will drive the install.
 
 ```bash
 chmod +x stack-manager
@@ -34,7 +34,7 @@ chmod +x stack-manager
 ./stack-manager init agent-toolkit
 ```
 
-`init` writes a **single-node** `env/local/inventory/hosts.yaml` that points at `localhost`. For a real cluster, edit that file so every node appears under the right Kubespray groups (`kube_control_plane`, `kube_node`, `etcd`). Alternatively, fill `nodes_control_plane` and `nodes_workers` in `config/defaults/nodes.yaml` and let the installer generate inventory.
+`init` writes a **single-node** `env/local/inventory/hosts.yaml` that points at `localhost`. For a real cluster, edit that file so every node appears under the right Kubespray groups (`kube_control_plane`, `kube_node`, `etcd`). Alternatively, fill `nodes_control_plane` and `nodes_workers` in `config/defaults/nodes.yaml` and let Installer (Toolkit Manager) generate inventory.
 
 Here is a control plane plus two workers. Replace IPs, the SSH user, and the key path with your values:
 
@@ -143,7 +143,7 @@ Qwen3-4B is ungated and does not need a token.
 ./stack-manager install agent-toolkit
 ```
 
-Kubespray reads `hosts.yaml` and provisions Kubernetes first (often 20–30 minutes on a fresh set of nodes). After that, the installer deploys platform, inference, and the toolkit. The command is idempotent: if it stops part-way, run it again.
+Kubespray reads `hosts.yaml` and provisions Kubernetes first (often 20–30 minutes on a fresh set of nodes). After that, Installer (Toolkit Manager) deploys platform, inference, and the toolkit. The command is idempotent: if it stops part-way, run it again.
 
 ## 5. Confirm the cluster and the API
 
