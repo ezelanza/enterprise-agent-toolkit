@@ -49,7 +49,7 @@ Yes. LiteLLM can proxy those providers next to the local vLLM models. Your appli
 
 ## Where do I run Installer (Toolkit Manager)?
 
-From the Installer (Toolkit Manager) directory, the one that contains `./toolkit_manager.sh`. Clone it in the [single-node quickstart](../getting-started/quickstart.md). `init agent-toolkit` clones this repository under `ext/`. See [Which repository to start from](../overview/meet.md#which-repository-to-start-from).
+From the Installer (Toolkit Manager) directory, the one that contains `./toolkit_manager.sh`. `init agent-toolkit` clones this repository under `ext/`. See [Which repository to start from](../overview/meet.md#which-repository-to-start-from).
 
 <a id="which-yaml"></a>
 
